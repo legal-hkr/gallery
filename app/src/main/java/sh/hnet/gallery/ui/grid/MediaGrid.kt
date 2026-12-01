@@ -616,7 +616,7 @@ private fun Tile(
         }
         if (item.favorite) {
             Mark(Modifier.align(Alignment.BottomStart)) {
-                Icon(painterResource(R.drawable.ic_favorite_filled), contentDescription = stringResource(R.string.content_description_favorite), tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(14.dp))
+                Icon(painterResource(R.drawable.ic_favorite), contentDescription = stringResource(R.string.content_description_favorite), tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(14.dp))
             }
         }
     }

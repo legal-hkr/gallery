@@ -223,8 +223,8 @@ private fun PlayButton(state: ViewerPlayer.State, loading: Boolean, size: Int, o
     ) {
         val icon = when {
             state.ended -> R.drawable.ic_replay
-            state.playing -> R.drawable.ic_pause_filled
-            else -> R.drawable.ic_play_arrow_filled
+            state.playing -> R.drawable.ic_pause
+            else -> R.drawable.ic_play_arrow
         }
         Icon(painterResource(icon), contentDescription = label)
     }

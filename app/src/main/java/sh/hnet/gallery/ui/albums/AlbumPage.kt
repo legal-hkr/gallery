@@ -383,7 +383,7 @@ private fun StateChip(state: SourceState, screenshots: Boolean, onChoose: (Sourc
             selected = true,
             onClick = { open = true },
             label = { Text(stringResource(if (state == SourceState.IN_PHOTOS) R.string.state_in_photos else R.string.state_album_only), maxLines = 1) },
-            leadingIcon = { Icon(painterResource(if (state == SourceState.IN_PHOTOS) R.drawable.ic_photo_library_filled else R.drawable.ic_photo_album_filled), contentDescription = null, modifier = Modifier.size(18.dp)) },
+            leadingIcon = { Icon(painterResource(if (state == SourceState.IN_PHOTOS) R.drawable.ic_photo_library else R.drawable.ic_photo_album), contentDescription = null, modifier = Modifier.size(18.dp)) },
             trailingIcon = { Icon(painterResource(R.drawable.ic_arrow_drop_down), contentDescription = null, modifier = Modifier.size(18.dp)) },
         )
         DropdownMenuPopup(expanded = open, onDismissRequest = { open = false }) {

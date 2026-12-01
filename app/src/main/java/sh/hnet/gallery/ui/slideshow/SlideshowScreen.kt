@@ -456,7 +456,7 @@ private fun SlideshowToolbar(playing: Boolean, onPlay: () -> Unit, transition: S
             ),
             modifier = Modifier.size(48.dp),
         ) {
-            Icon(painterResource(if (playing) R.drawable.ic_pause_filled else R.drawable.ic_play_arrow_filled), contentDescription = label)
+            Icon(painterResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play_arrow), contentDescription = label)
         }
         Row(Modifier.padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
             val labels = listOf(SlideTransition.CROSSFADE to R.string.transition_crossfade, SlideTransition.KEN_BURNS to R.string.transition_ken_burns)

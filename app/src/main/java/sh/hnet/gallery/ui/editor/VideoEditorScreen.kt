@@ -447,7 +447,7 @@ fun VideoEditorScreen(item: MediaItem, onClose: () -> Unit, onCopySaved: (Long) 
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                         val label = stringResource(if (playing) R.string.content_description_pause else R.string.content_description_play)
                         FilledIconButton(onClick = ::togglePlay, modifier = Modifier.size(40.dp)) {
-                            Icon(painterResource(if (playing) R.drawable.ic_pause_filled else R.drawable.ic_play_arrow_filled), contentDescription = label)
+                            Icon(painterResource(if (playing) R.drawable.ic_pause else R.drawable.ic_play_arrow), contentDescription = label)
                         }
                         Spacer(Modifier.width(12.dp))
                         val style = MaterialTheme.typography.labelLarge

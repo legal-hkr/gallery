@@ -733,7 +733,7 @@ private fun Toolbar(
         // Edit: photos (S7) and videos – trimming (S9b)
         if (item.mime !in NOT_EDITABLE) TooltipIconButton(R.drawable.ic_edit, stringResource(R.string.action_edit), { onEdit?.invoke() }, enabled = onEdit != null)
         TooltipIconButton(
-            if (item.favorite) R.drawable.ic_favorite_filled else R.drawable.ic_favorite,
+            if (item.favorite) R.drawable.ic_favorite else R.drawable.ic_favorite_outlined,
             stringResource(if (item.favorite) R.string.action_unfavorite else R.string.action_favorite),
             onFavorite,
             colors = if (item.favorite) IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.primary) else IconButtonDefaults.iconButtonColors(),

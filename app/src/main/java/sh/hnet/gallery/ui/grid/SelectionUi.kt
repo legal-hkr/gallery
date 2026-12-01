@@ -152,7 +152,7 @@ fun MediaSelectionToolbar(
     ) {
         ShareButton(onShare)
         TooltipIconButton(
-            if (allFavorite) R.drawable.ic_favorite_filled else R.drawable.ic_favorite,
+            if (allFavorite) R.drawable.ic_favorite else R.drawable.ic_favorite_outlined,
             stringResource(if (allFavorite) R.string.action_unfavorite else R.string.action_favorite),
             { onFavorite(!allFavorite) },
         )

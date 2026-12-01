@@ -6,11 +6,11 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 import sh.hnet.gallery.R
 
-/** Navigation bar destinations (SPEC §3.1); each keeps its own back stack. Settings open over a tab from its top bar. */
+/** Navigation bar destinations (SPEC §3.1); each keeps its own back stack. Settings open over a tab from its top bar. The app's icons are filled (the owner, 1 Dec 2026; decisions-m3 item 8), an unselected destination keeps the outlined one as M3's bar draws it. */
 enum class Tab(val root: Screen, @param:StringRes val label: Int, @param:DrawableRes val icon: Int, @param:DrawableRes val selectedIcon: Int) {
-    PHOTOS(Screen.Photos, R.string.label_nav_photos, R.drawable.ic_photo_library, R.drawable.ic_photo_library_filled),
-    ALBUMS(Screen.Albums, R.string.label_nav_albums, R.drawable.ic_photo_album, R.drawable.ic_photo_album_filled),
-    SEARCH(Screen.Search, R.string.label_nav_search, R.drawable.ic_search, R.drawable.ic_search_filled),
+    PHOTOS(Screen.Photos, R.string.label_nav_photos, R.drawable.ic_photo_library_outlined, R.drawable.ic_photo_library),
+    ALBUMS(Screen.Albums, R.string.label_nav_albums, R.drawable.ic_photo_album_outlined, R.drawable.ic_photo_album),
+    SEARCH(Screen.Search, R.string.label_nav_search, R.drawable.ic_search_outlined, R.drawable.ic_search),
 }
 
 @Serializable

@@ -315,7 +315,7 @@ fun SmallMap(lat: Double, lon: Double, onOpen: (() -> Unit)?, modifier: Modifier
         WorldMap(state, data, language, Modifier.fillMaxSize(), interactive = false)
         // The pin's point on the item's place
         Icon(
-            androidx.compose.ui.res.painterResource(R.drawable.ic_location_on_filled),
+            androidx.compose.ui.res.painterResource(R.drawable.ic_location_on),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.align(Alignment.Center).offset(y = (-14).dp).size(32.dp),
