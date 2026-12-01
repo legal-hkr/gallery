@@ -332,7 +332,8 @@ fun GalleryApp() {
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         snackbarHost = {
-            if (!wizard && viewer == null) SnackbarHost(snackbars) { data ->
+            // Above the navigation bar on a tab's root (the Scaffold places it there), above the system's navigation where the bar is hidden – a page pushed over a tab, a selection – as the status cards below (decisions-snackbars; it lay over the gesture line, the owner, 1 Dec 2026)
+            if (!wizard && viewer == null) SnackbarHost(snackbars, if (stack.size == 1 && !hideNavigationBar.value) Modifier else Modifier.navigationBarsPadding()) { data ->
                 Snackbar(data, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.padding(horizontal = 12.dp))
             }
         },
