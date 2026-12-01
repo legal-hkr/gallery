@@ -188,6 +188,8 @@
     <string name="msg_restored">Restored: %1$d</string>
     <string name="msg_restored_one">Restored</string>
     <string name="title_selected">Selected: %1$d</string>
+    <string name="title_selected_of">Selected: %1$d of %2$d</string>
+    <string name="msg_pick_limit">You can choose up to %1$d.</string>
     <string name="button_delete_forever">Delete permanently</string>
     <string name="button_rename">Rename</string>
     <string name="desc_delete_forever">This can’t be undone.</string>

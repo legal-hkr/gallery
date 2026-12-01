@@ -39,6 +39,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -58,7 +59,25 @@ import sh.hnet.gallery.ui.components.TooltipIconButton
  */
 @Stable
 class SelectionState {
-    var selected by mutableStateOf<Set<Long>>(emptySet())
+    private var chosen by mutableStateOf<Set<Long>>(emptySet())
+
+    /**
+     * How many may be selected at most (a picker asked with a limit, the owner's of 1 Dec 2026); 0 for no limit. A change that would go over it
+     * is refused whole – a tap, a dragged run that grows past it, a day's circle – and [onRefused] is told.
+     */
+    var limit: Int = 0
+
+    /** Called when a change was refused for [limit]. */
+    var onRefused: (() -> Unit)? = null
+
+    var selected: Set<Long>
+        get() = chosen
+        set(value) {
+            if (limit > 0 && value.size > limit && value.size > chosen.size) onRefused?.invoke() else chosen = value
+        }
+
+    /** As many are selected as [limit] allows: no more can be. */
+    val full: Boolean get() = limit > 0 && chosen.size >= limit
 
     val active: Boolean get() = selected.isNotEmpty()
 
@@ -192,7 +211,7 @@ fun TrashSelectionToolbar(onRestore: () -> Unit, onDeleteForever: () -> Unit, mo
  * empty circle there. No fill or frame of its own: the grid's surface shows around it.
  */
 @Composable
-fun SelectableFrame(selecting: Boolean, selected: Boolean, corner: Dp, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+fun SelectableFrame(selecting: Boolean, selected: Boolean, corner: Dp, modifier: Modifier = Modifier, available: Boolean = true, content: @Composable BoxScope.() -> Unit) {
     val motion = MaterialTheme.motionScheme
     val inset = animateFloatAsState(if (selected) 0.1f else 0f, motion.defaultSpatialSpec(), label = "inset")
     val round = animateDpAsState(if (selected) 20.dp else corner, motion.defaultSpatialSpec(), label = "corner")
@@ -209,7 +228,8 @@ fun SelectableFrame(selecting: Boolean, selected: Boolean, corner: Dp, modifier:
             },
             content = content,
         )
-        if (selecting) SelectionMark(selected, Modifier.align(Alignment.TopStart).padding(6.dp))
+        // Unavailable once a picker's limit is reached: the empty circle as M3's disabled content (the owner, 1 Dec 2026)
+        if (selecting) SelectionMark(selected, Modifier.align(Alignment.TopStart).padding(6.dp).then(if (available || selected) Modifier else Modifier.alpha(0.38f)))
     }
 }
 

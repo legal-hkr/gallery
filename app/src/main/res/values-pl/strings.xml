@@ -187,6 +187,8 @@
     <string name="msg_restored">Przywrócono: %1$d</string>
     <string name="msg_restored_one">Przywrócono</string>
     <string name="title_selected">Zaznaczone: %1$d</string>
+    <string name="title_selected_of">Zaznaczone: %1$d z %2$d</string>
+    <string name="msg_pick_limit">Można wybrać najwyżej %1$d.</string>
     <string name="button_delete_forever">Usuń na zawsze</string>
     <string name="button_rename">Zmień nazwę</string>
     <string name="desc_delete_forever">Tej operacji nie można cofnąć.</string>

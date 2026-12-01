@@ -421,7 +421,7 @@ fun GalleryApp() {
                         val albums by app.albums.albums.collectAsStateWithLifecycle()
                         val name = albums?.firstOrNull { it.id == key.id }?.name.orEmpty()
                         // Done adds the chosen items and returns to the album; Close leaves it as it was (SPEC-albums §9.6)
-                        PickerScreen(PickRequest.ALL, stringResource(R.string.title_pick_for_album, name), onClose = back, onLook = { viewer = it }, onDone = { items ->
+                        PickerScreen(PickRequest.ALL, stringResource(R.string.title_pick_for_album, name), snackbars, onClose = back, onLook = { viewer = it }, onDone = { items ->
                             app.appScope.launch { app.albums.add(key.id, items, System.currentTimeMillis()) }
                             back()
                         })

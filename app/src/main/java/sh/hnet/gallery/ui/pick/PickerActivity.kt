@@ -4,13 +4,18 @@ import android.content.ClipData
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -22,9 +27,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import sh.hnet.gallery.GalleryApplication
 import sh.hnet.gallery.R
 import sh.hnet.gallery.data.MediaWriter
@@ -62,7 +69,12 @@ class PickerActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         (application as GalleryApplication).startLibrary()
-        val request = PickRequest.of(intent?.type ?: intent?.resolveType(this), intent?.getStringArrayExtra(Intent.EXTRA_MIME_TYPES), intent?.getBooleanExtra(Intent.EXTRA_ALLOW_MULTIPLE, false) == true)
+        val request = PickRequest.of(
+            intent?.type ?: intent?.resolveType(this),
+            intent?.getStringArrayExtra(Intent.EXTRA_MIME_TYPES),
+            intent?.getBooleanExtra(Intent.EXTRA_ALLOW_MULTIPLE, false) == true,
+            intent?.getIntExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, 0) ?: 0,
+        )
         setContent {
             GalleryTheme {
                 PickerContent(request, onCancel = {
@@ -113,9 +125,15 @@ private fun PickerContent(request: PickRequest, onCancel: () -> Unit, onDone: (L
     )
     CompositionLocalProvider(LocalConsent provides consent, LocalMediaActions provides actions, LocalMediaOrigins provides remember { MediaOrigins() }) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-            PickerScreen(request, title, onClose = onCancel, onDone = onDone, onLook = { looking = it })
+            PickerScreen(request, title, snackbars, onClose = onCancel, onDone = onDone, onLook = { looking = it })
             looking?.let { request ->
                 key(request) { ViewerHost(request, snackbars, scope, onClose = { looking = null }) }
+            }
+            // The family's snackbar, 88 dp above the page's button when there is one (decisions on snackbars, 28 Nov 2026), above the navigation bar otherwise
+            if (looking == null) {
+                SnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = if (request.multiple) 88.dp else 0.dp)) { data ->
+                    Snackbar(data, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.padding(horizontal = 12.dp))
+                }
             }
         }
     }

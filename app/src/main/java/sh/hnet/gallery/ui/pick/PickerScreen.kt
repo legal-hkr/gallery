@@ -22,21 +22,26 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryTabRow
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -47,6 +52,7 @@ import java.text.Collator
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.launch
 import sh.hnet.gallery.GalleryApplication
 import sh.hnet.gallery.R
 import sh.hnet.gallery.facts.Fact
@@ -91,10 +97,19 @@ import sh.hnet.gallery.ui.viewer.ViewerRequest
  * @param onLook Opens the read-only viewer over the picker
  */
 @Composable
-fun PickerScreen(request: PickRequest, title: String, onClose: () -> Unit, onDone: (List<MediaItem>) -> Unit, onLook: (ViewerRequest) -> Unit) {
+fun PickerScreen(request: PickRequest, title: String, snackbars: SnackbarHostState, onClose: () -> Unit, onDone: (List<MediaItem>) -> Unit, onLook: (ViewerRequest) -> Unit) {
     val app = LocalContext.current.applicationContext as GalleryApplication
     val library by app.library.collectAsStateWithLifecycle()
     val selection = rememberSaveableSelection()
+    // The asking app's limit (Messages: what still fits in the message): more can't be chosen, a try says so once at a time
+    val resources = LocalResources.current
+    val scope = rememberCoroutineScope()
+    SideEffect {
+        selection.limit = request.limit
+        selection.onRefused = {
+            if (snackbars.currentSnackbarData == null) scope.launch { snackbars.showSnackbar(resources.getString(R.string.msg_pick_limit, request.limit), duration = SnackbarDuration.Short) }
+        }
+    }
     var albums by rememberSaveable { mutableStateOf(false) }
     // The album opened on the Albums tab, kept as its name across a turn
     var pageKey by rememberSaveable { mutableStateOf<String?>(null) }
@@ -119,7 +134,12 @@ fun PickerScreen(request: PickRequest, title: String, onClose: () -> Unit, onDon
         TopAppBar(
             title = {
                 Column {
-                    Text(if (chosen.isEmpty()) title else stringResource(R.string.title_selected, chosen.size), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    val count = when {
+                        chosen.isEmpty() -> title
+                        request.limit > 0 -> stringResource(R.string.title_selected_of, chosen.size, request.limit)
+                        else -> stringResource(R.string.title_selected, chosen.size)
+                    }
+                    Text(count, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     page?.let { Text(pageTitle(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
             },

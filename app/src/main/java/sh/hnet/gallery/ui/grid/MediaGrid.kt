@@ -424,6 +424,7 @@ fun MediaGrid(
                         selecting = alwaysSelecting || selection?.active == true,
                         selected = selection?.selected?.contains(entry.item.id) == true,
                         enabled = pickable(entry.item),
+                        available = selection?.full != true,
                         onLongClick = if (onHold != null) ({
                             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                             onHold(entry.item)
@@ -584,6 +585,7 @@ private fun Tile(
     selecting: Boolean = false,
     selected: Boolean = false,
     enabled: Boolean = true,
+    available: Boolean = true,
     onLongClick: (() -> Unit)? = null,
 ) {
     val cannot = stringResource(R.string.desc_cannot_pick)
@@ -599,6 +601,7 @@ private fun Tile(
             .clip(RoundedCornerShape(corner))
             .combinedClickable(onLongClick = onLongClick, onClick = onClick)
             .then(if (enabled) Modifier else Modifier.alpha(0.38f).semantics { stateDescription = cannot }),
+        available = available,
     ) {
         MediaThumbnail(item, px, Modifier.fillMaxSize())
         // Marks are hidden while selecting (the circle takes the corner) and on a tile that can't be picked
