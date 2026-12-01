@@ -35,7 +35,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
@@ -196,6 +195,10 @@ fun InfoSheet(
                     row.open != null -> {
                         { Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null) }
                     }
+                    // Out to a maps app from the location's own row (owner, 1 Dec 2026: instead of the text button under the sheet), only when some app answers `geo:`
+                    row.map != null -> rememberMapsIntent(row.map.first, row.map.second)?.let { intent ->
+                        { TooltipIconButton(R.drawable.ic_open_in_new, stringResource(R.string.button_open_in_maps), { runCatching { context.startActivity(intent) } }) }
+                    }
                     else -> null
                 }, below = row.map?.let { (lat, lon) ->
                     // The small map under the location (SPEC §7.3), with place names on (the map is drawn from their data) –
@@ -204,9 +207,6 @@ fun InfoSheet(
                 })
             }
             if (albums.isNotEmpty()) AlbumsRow(rows.size, count, albums, onOpenAlbum)
-            val lat = info?.latitude
-            val lon = info?.longitude
-            if (lat != null && lon != null) MapsButton(lat, lon)
         }
     }
 
@@ -379,15 +379,12 @@ private fun Value(text: String, modifier: Modifier) {
     Text(text, maxLines = 1, softWrap = false, overflow = TextOverflow.Clip, modifier = modifier.horizontalScroll(rememberScrollState()))
 }
 
-/** Open in a maps app (SPEC §7.3): only when some app answers `geo:` – the app itself has no network. */
+/** Open in a maps app (SPEC §7.3): the `geo:` intent, or null when no app answers it – the app itself has no network. */
 @Composable
-private fun MapsButton(lat: Double, lon: Double) {
+private fun rememberMapsIntent(lat: Double, lon: Double): Intent? {
     val context = LocalContext.current
-    val intent = remember(lat, lon) { Intent(Intent.ACTION_VIEW, "geo:$lat,$lon?q=$lat,$lon".toUri()) }
-    val available = remember(intent) { intent.resolveActivity(context.packageManager) != null }
-    if (!available) return
-    TextButton(onClick = { runCatching { context.startActivity(intent) } }, modifier = Modifier.padding(top = 8.dp)) {
-        Text(stringResource(R.string.button_open_in_maps))
+    return remember(lat, lon) {
+        Intent(Intent.ACTION_VIEW, "geo:$lat,$lon?q=$lat,$lon".toUri()).takeIf { it.resolveActivity(context.packageManager) != null }
     }
 }
 

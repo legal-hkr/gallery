@@ -149,7 +149,7 @@
     <string name="menu_edit_in_another_app">Edit in another app</string>
     <string name="menu_open_with">Open with</string>
     <string name="menu_rename">Rename file</string>
-    <string name="menu_set_as">Set as</string>
+    <string name="menu_set_as">Set as…</string>
     <string name="menu_slideshow_from_here">Slideshow from here</string>
     <string name="msg_deleted_elsewhere">This item was deleted in another app.</string>
     <string name="msg_moved_to_trash_one">Moved to Trash</string>

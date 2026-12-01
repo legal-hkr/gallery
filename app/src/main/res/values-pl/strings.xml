@@ -148,7 +148,7 @@
     <string name="menu_edit_in_another_app">Edytuj w innej aplikacji</string>
     <string name="menu_open_with">Otwórz za pomocą</string>
     <string name="menu_rename">Zmień nazwę pliku</string>
-    <string name="menu_set_as">Ustaw jako</string>
+    <string name="menu_set_as">Ustaw jako…</string>
     <string name="menu_slideshow_from_here">Pokaz slajdów od tego miejsca</string>
     <string name="msg_deleted_elsewhere">Ten element został usunięty w innej aplikacji.</string>
     <string name="msg_moved_to_trash_one">Przeniesiono do kosza</string>
