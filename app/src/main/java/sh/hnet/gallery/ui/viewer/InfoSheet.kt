@@ -384,7 +384,9 @@ private fun Value(text: String, modifier: Modifier) {
 private fun rememberMapsIntent(lat: Double, lon: Double): Intent? {
     val context = LocalContext.current
     return remember(lat, lon) {
-        Intent(Intent.ACTION_VIEW, "geo:$lat,$lon?q=$lat,$lon".toUri()).takeIf { it.resolveActivity(context.packageManager) != null }
+        // Plain decimals: Double.toString writes values under 0.001 (near Greenwich or the equator) as 1.0E-4, which maps apps don't read
+        val point = "%.6f,%.6f".format(Locale.ROOT, lat, lon)
+        Intent(Intent.ACTION_VIEW, "geo:$point?q=$point".toUri()).takeIf { it.resolveActivity(context.packageManager) != null }
     }
 }
 

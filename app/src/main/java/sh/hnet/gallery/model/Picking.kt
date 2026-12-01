@@ -25,13 +25,15 @@ data class PickRequest(val types: List<String>, val multiple: Boolean, val limit
          * From an intent's type and `EXTRA_MIME_TYPES` (the list wins when given); the old directory types of `PICK`
          * (`vnd.android.cursor.dir/image`) read as any image; anything else that is no photo or video type as all of them.
          * [max] is `MediaStore.EXTRA_PICK_IMAGES_MAX`, as the system's photo picker takes it (Messages passes how many still fit in
-         * the message; the owner, 1 Dec 2026): a limit only when several are asked and it is above 1; none given means none.
+         * the message; the owner, 1 Dec 2026): a limit only when several are asked and it is above 1; none given means none; 1 makes it
+         * a single pick, as the system's picker does.
          */
         fun of(type: String?, mimes: Array<String>?, multiple: Boolean, max: Int = 0): PickRequest {
             val given = mimes?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() } ?: listOfNotNull(type)
             val types = given.map { normal(it.lowercase()) }
-            val limit = if (multiple && max > 1) max else 0
-            return PickRequest(if (types.any { it == "*/*" } || types.isEmpty()) emptyList() else types.filter { it.startsWith("image/") || it.startsWith("video/") }.ifEmpty { emptyList() }, multiple, limit)
+            val several = multiple && max != 1
+            val limit = if (several && max > 1) max else 0
+            return PickRequest(if (types.any { it == "*/*" } || types.isEmpty()) emptyList() else types.filter { it.startsWith("image/") || it.startsWith("video/") }.ifEmpty { emptyList() }, several, limit)
         }
 
         private fun normal(type: String): String = when (type) {

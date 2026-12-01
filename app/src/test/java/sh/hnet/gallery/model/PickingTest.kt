@@ -11,11 +11,18 @@ class PickingTest {
     @Test
     fun theLimitIsReadOnlyForSeveral() {
         assertEquals(3, PickRequest.of("image/*", arrayOf("image/*", "video/*"), multiple = true, max = 3).limit)
-        // None given, one, or one item asked for: no limit
+        // None given, or one item asked for: no limit
         assertEquals(0, PickRequest.of("image/*", null, multiple = true).limit)
-        assertEquals(0, PickRequest.of("image/*", null, multiple = true, max = 1).limit)
         assertEquals(0, PickRequest.of("image/*", null, multiple = false, max = 5).limit)
         assertEquals(0, PickRequest.ALL.limit)
+    }
+
+    @Test
+    fun severalUpToOneIsASinglePick() {
+        val request = PickRequest.of("image/*", null, multiple = true, max = 1)
+        assertFalse(request.multiple)
+        assertEquals(0, request.limit)
+        assertTrue(PickRequest.of("image/*", null, multiple = true, max = 0).multiple)
     }
 
     @Test
