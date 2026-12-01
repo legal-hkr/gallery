@@ -1,0 +1,8 @@
+v0.2.2
+
+Changes:
+- Picking photos for another app respects its limit, shows how many are selected out of how many and says when no more fit
+- Info: the maps button is now in the location row and also works near Greenwich and the equator
+- “Set as…” in the viewer menu now ends with an ellipsis, as a choice follows
+- Messages on album pages, in Settings and in About no longer cover the system navigation bar
+- Icons are now filled, as in newer Android apps

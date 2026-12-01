@@ -1,0 +1,8 @@
+v0.2.2
+
+Zmiany:
+- Wybór zdjęć dla innej aplikacji uwzględnia jej limit, pokazuje, ile zaznaczono z ilu, i informuje, gdy więcej się nie zmieści
+- Informacje: przycisk map jest w wierszu lokalizacji i działa też w pobliżu Greenwich i równika
+- „Ustaw jako…” w menu przeglądarki ma wielokropek, bo prowadzi do wyboru
+- Komunikaty na stronie albumu, w Ustawieniach i w „O aplikacji” nie zasłaniają już paska nawigacji systemu
+- Ikony są teraz wypełnione, jak w nowszych aplikacjach Androida
